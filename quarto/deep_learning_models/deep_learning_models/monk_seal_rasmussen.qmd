@@ -35,8 +35,6 @@ To move from the laboratory to the field, the model was then re-trained by combi
 
 ## Model details
 
-<!-- TODO: add the model input details (sample rate, FFT length, hop, frequency range and segment length) once the PAMGuard model is finalised -->
-
 The model is a YOLO network which takes a spectrogram image as input and outputs a set of bounding boxes, each with a call type and a confidence score. The calls are low frequency, with most energy below 1 kHz.
 
 ## Performance
@@ -52,14 +50,12 @@ In both cases, the detections reproduced known patterns in monk seal vocal behav
 
 Rasmussen JH, Sills JM, Parnell K, Reichmuth C (2026) Description, detection, and classification of Hawaiian monk seal vocalizations through deep-learning methods: biological and conservation applications. Marine Mammal Science 42(4): e70260. <https://doi.org/10.1111/mms.70260>
 
-The original MATLAB detector, which includes a standalone Windows application, is archived on Zenodo [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21812568.svg)](https://doi.org/10.5281/zenodo.21812568) and is licensed under Creative Commons Attribution 4.0 International.
+The original **MATLAB** detector, which includes a standalone Windows application, is archived on Zenodo [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21812568.svg)](https://doi.org/10.5281/zenodo.21812568) and is licensed under Creative Commons Attribution 4.0 International.
 
 ## Model
 
-<!-- TODO: add the model file to ./monk_seal_Rasmussen/ and update the link below -->
+The **PAMGuard** compatible version of the model can be downloaded at [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23402032.svg)](https://doi.org/10.5281/zenodo.23402032).
 
-The PAMGuard compatible version of the model can be downloaded here.
-
-To use the model, add the deep learning module (*File -\> Add Modules -\> Classifiers -\> Raw Deep Learning Classifier*) to PAMGuard and load the model in the module settings. The model contains the metadata PAMGuard needs to set up the correct transforms automatically.
+To use the model, add the deep learning module (*File -\> Add Modules -\> Classifiers -\> Raw Deep Learning Classifier*) to PAMGuard and load the model in the module settings. The model contains the metadata PAMGuard needs to set up the correct transforms automatically. An example settings file is available [here]().
 
 ![The model running in PAMGuard. Detected calls are shown as boxes on the spectrogram, coloured by call type, with the prediction scores for each call type plotted below.](./monk_seal_Rasmussen/monk_seal_pamguard.png)

@@ -10,7 +10,7 @@ format: html
 
 ## Introduction
 
-This is a deep learning model for detecting **blue whale D-calls** developed by Miller et al. (2022). The model uses spectrogram representations of underwater acoustic recordings and a custom quasi-DenseNet ([Madhusudhana et al., 2020](https://doi.org/10.1121/1.5146737)) to automatically identify D-calls in passive acoustic monitoring datasets.
+This is a deep learning model for detecting **blue whale D-calls** developed by [Miller et al. (2022)](https://doi.org/10.1002/rse2.297). The model uses spectrogram representations of underwater acoustic recordings and a custom quasi-DenseNet ([Madhusudhana et al., 2020](https://doi.org/10.1121/1.5146737)) to automatically identify D-calls in passive acoustic monitoring datasets.
 
 Blue whale D-calls are low-frequency social vocalisations that are highly variable across individuals, seasons, and locations. This variability makes automated detection challenging using traditional signal processing approaches. The deep learning approach used by Miller et al. was trained on a large annotated dataset of Antarctic blue whale calls and learned to recognise the spectrogram patterns associated with these vocalisations.
 
@@ -55,4 +55,6 @@ Remote Sensing in Ecology and Conservation 9(1), 104–116.\
 
 ## Model
 
-The model is provided as a trained deep learning detector compatible with the PAMGuard Deep Learning module. The detector analyses spectrogram segments derived from acoustic recordings and outputs a probability that a blue whale D-call is present within each segment.
+The model is provided as a trained deep learning detector compatible with the PAMGuard Deep Learning module. The detector analyses spectrogram segments derived from acoustic recordings and outputs a probability that a blue whale D-call is present within each segment. The model can be downloaded from [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23206639.svg). 
+
+An example settings file can be found here.
