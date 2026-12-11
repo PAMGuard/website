@@ -55,7 +55,7 @@ The detector source code and Python scripts are available on [GitHub](https://gi
 
 The original Ketos model (model_NAMW_20240523.kt) is archived on Zenodo [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.15151160.svg)](https://doi.org/10.5281/zenodo.15151160). The PAMGuard compatible versions of the model include the PAMGuard metadata and denoising transforms:
 
--   [model_NAMW_20240523_cont.ktpb](./minke_whale_mouy/model_NAMW_20240523_cont.ktpb): continuous version for PAMGuard 2.03 and later (recommended).
--   [model_NAMW_20240523.ktpb](./minke_whale_mouy/model_NAMW_20240523.ktpb): legacy version for older versions of PAMGuard.
+- [model_NAMW_20240523_cont.ktpb](./minke_whale_mouy/model_NAMW_20240523_cont.ktpb): continuous version for PAMGuard 2.03 and later (recommended).
+- [model_NAMW_20240523.ktpb](./minke_whale_mouy/model_NAMW_20240523.ktpb): legacy version for older versions of PAMGuard.
 
 The model is licensed under the GNU General Public License v3.0.
