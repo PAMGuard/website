@@ -30,7 +30,7 @@ listing:
   - id: newsitems
     type: grid
     sort: date desc
-    image-height: 0px
+    fields: [title, description, author, date]
     contents: 
     - "news/*.qmd"
     page-size: 3
