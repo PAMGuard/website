@@ -1,0 +1,68 @@
+---
+title: "PAMGuard in the AI age"
+description: "Opinion: How does PAMGuard stay relevant in the new era of large language models (LLMs)?"
+date: 2026-12-16
+author: Jamie Macaulay
+---
+
+## Introduction
+
+You are probably tired of hearing it "AI is going to change everything". Well, we are too, but it's true, and it's especially true for computer software. We are moving from an age where a small number of people with programming skills developed graphical user interfaces to anyone with access to Claude, Gemini, ChatGPT etc. being able to vibe code a well functioning, good looking program in less than a day.
+
+So, where does that leave PAMGuard? The whole premise of PAMGuard was that it was a way to allow researchers and industry to access sophisticated open source analysis algorithms without the need for using MATLAB/R/Python scripts. It allows real time operation as well as post processing and, crucially provides the visual interfaces that allow users to check and validate detection/classification results. But, constructing and maintaining such a large program is difficult and PAMGuard has always had its quirks and still has a steep learning curve (on that note, 2.03 (release early next year) will be a major update with some great new user features).
+
+Let's say I'm the head of a bioacoustics research group and I have a brand new project looking at narwhal clicks. I've got hundreds of terabytes of recordings to analyse. This is something PAMGuard is great at - you can process the data to detect transient sounds, take a look through to annotate some narwhal clicks, design an AI click classifier and then run through the dataset and check performance. But, PAMGuard is designed to do a lot of different things and so the user interface isn't designed specifically for this task; a dedicated user interface for that particular workflow would be more intuitive. In the past, this would have simply been too much work and there was a very restricted pool of people with the skills to do it. Now, this sort of thing can be done in a few days with a \~£20 per month subscription (and I cannot emphasise enough how good these models now are at software development). My imaginary researcher has no need to use PAMGuard, they can just design their own thing which is better looking and easier to use for their research team.
+
+## The problem
+
+In some ways this is great; democratisation of technology and removing technical gate keeping is good for science and means we can concentrate on research rather than methods - but there are perhaps some significant unintended consequences. If everyone starts using bespoke pieces of software for individual projects we will fragment both analysis methodologies and data outputs. Currently, \~ 42% of data analysis in marine bioacoustics uses Raven, PAMGuard, Triton and/or CPOD/FPOD.exe (Hanf-Dressler et al. 2026). Whilst all these programs could be significantly improved in different ways, there is at least some consistency to analysis and data formats.
+
+Perhaps more importantly though, these pieces of software are *indirectly designed by the whole marine bioacoustics community* - sure, not everyone is programming them, but if we release a version of PAMGuard with algorithms that do something stupid; very soon we are going to get (quite rightly) a load of bug reports and emails from our colleagues. With bespoke systems this feedback is significantly reduced.
+
+## PAMGuard and the bioacoustics community moving forward
+
+So are we heading towards a fragmented analysis and data future with more mistakes made and worse science done? Maybe...and so, we as a community need to figure out how we can deal with this new reality. There are a lot of strands to this, but there are four things that I think need to change for the AI era, data standards, test suites, how we design software for LLMs and software sustainability/usability.
+
+### Data standards
+
+This isn't new; marine passive acoustic data has broadly been an unmitigated mess when it comes to availability and data standards. The US has taken some big steps recently, with the development of [Tethys](https://tethys.sdsu.edu/) and various [NOAA databases](https://passiveacoustics.fisheries.noaa.gov/pacm/#/) using the new [ASA acoustic standard](https://tethys.sdsu.edu/standards/). Here in the UK and EU we're beginning to adopt the same ideas but there remains a huge backlog of data, multiple standards, no national database and very little software infrastructure to upload, discover or view data.
+
+In the age of LLM analysis and more fragmented acoustic data, it's even more important that we, as a community, ensure our data is standardised (not necessarily with just one standard but at least with some available standard). The good news is that LLMs are great at reading a standard and implementing it, work that was complex and, let's be honest, pretty boring before. But many nations/organisations still have a long way to go, both in creating the software stack that allows for easy uploading and viewing of data and in the culture of standardisation within marine bioacoustics.
+
+### Open test suites and benchmarks
+
+Again, not new. If we are going to have a large fragmented ecosystem of very plausible-looking software workflows without the community feedback associated with (legacy?) bioacoustics software, then, inevitably, what will end up happening is that silent bugs will begin to creep into the science. One way to mitigate this, is to have easily accessible reference data sets. For example, data with the correct octave, decade, etc. noise bands calculated. Annotated clicks, whistles, calls of different species. This will help provide a foundation for assessing performance and catching errors. Such work already occurs as part of [DCLDE](https://catalog.data.gov/dataset/dclde-2027-killer-whale-orcinus-orca-ecotype-and-other-species-annotations-for-the-de-2027) but would require a significant injection of funding to produce the variety of test data sets needed to cover global cetacean research.
+
+### Software designed to be used by LLMs
+
+One of the biggest changes to the way we interact with computers is that we will move from a UI with lots of different pieces of software to interacting via voice or text mostly with an LLM. One way that we can keep software like PAMGuard relevant is by allowing LLMs to access it via command line, change settings, process data etc. This can provide the best of both worlds, an LLM can be used to set up and interact with the software, but consistent algorithms and data standards are used; in other words, PAMGuard becomes a core, trusted and well-tested engine for an LLM to drive and/or to build bespoke user interfaces on top of.
+
+There are two ways in which this can work;
+
+First, PAMGuard's plugin module system is already very flexible - an LLM can easily design a bespoke module for any user to do almost anything. And then there are the [MATLAB](https://github.com/PAMGuard/PAMGuardMatlab), [Python](https://github.com/PAMGuard/pypamguard) and [R](https://github.com/TaikiSan21/PamBinaries) libraries that provide a lot of flexibility in downstream data analysis.
+
+In the longer term (probably in 2027) we will likely create an MCP (Model Context Protocol) server, essentially a set of tools that allow Claude, ChatGPT etc. to control PAMGuard directly. So you could ask a model to "run the click detector over this deployment and flag anything that looks like a narwhal" and it would do that for you (although you'd have to provide some sort of classification criteria - or maybe not as these models get better and better).
+
+![PAMGuard already implements AI analysis (here blue whales being detected using a YOLO model). And it's user interface is improving with 2.03 including dark modes, numerous fixes and much easier spectrogram viewing. To stay relevent, this work will need to continue and much of it will be now be done via LLM's with developers guiding code architecture and testing but letting the LLM do most of the plumbing](images/BLUE_WHALE_yolo.png)
+
+### Software sustainability, usability and reliability
+
+Finally, in a world where anyone can design good software, there's generally less excuse for bad user interfaces or "quirkiness". Developers must accept that LLMs have sped up coding dramatically and so a lot more can be done now in a much shorter period of time. This means that bugs and annoyances etc. should be quicker to fix and, hopefully, software should get better faster.
+
+There's also the sustainability side of things, building installers, having test frameworks, documenting algorithms etc. Even with LLMs this can take time and so large programs like PAMGuard can still provide value in being established with plenty of documentation and critically, being used by large numbers of researchers and so receiving feedback on bugs/errors and recursively improving.
+
+So, if well managed, then programs like PAMGuard, Raven, Triton, CPOD/FPOD.exe can provide established, documented and citeable tools for the regulators, industry and research. This is likely still valuable in the AI age - for example, I imagine environmental impact assessments are unlikely to allow random vibe coded analysis suites - at least not in the near future.
+
+## Conclusions
+
+LLMs are new, astoundingly powerful and are going to turbo charge software development and data analysis. If pieces of software like PAMGuard are to remain relevant, they are going to need to adapt and change quickly. As developers, we hope we can make that happen and keep PAMGuard useful. But whether we do or not, the marine bioacoustics community (and science in general) has a lot of work to do in getting ready for this new age. We need to create a situation where we can take advantage of the significant capabilities of LLMs but as a community provide shared guardrails (data standards, test suites, trusted core tools) that prevent them being used in ways that will negatively impact science.
+
+If we get this right, then we end up with way more free time to do good science instead of lots of plumbing around methods. But, if we, as a community stick our heads in the sand, we might end up with a fragmented ecosystem of AI slop, meaningless papers and worse science. Whatever happens, it's certainly an interesting time to be a researcher!
+
+I'm sure there's going to be some disagreement on what I've written - good - let's get the conversation going. Feel free to [drop me an email](https://research-portal.st-andrews.ac.uk/en/persons/jamie-macaulay) if you have thoughts or want to be involved in more formally writing this up in a journal piece.
+
+**References**
+
+Hanf-Dressler T, Nouioua R, Thomisch K, Cazau D, de Selys Longchamps S, Darras KFA. Software Tools for Passive Acoustic Monitoring in Aquatic and Terrestrial Bio- and Ecoacoustics: A Living Systematic Review. F1000Res. 2026 Jan 13;15:48. doi: 10.12688/f1000research.173495.1. PMID: 42022432; PMCID: PMC13096786.
+
+PS. Other than spell checking (and fixing the structure of two sentences), an AI was not used to write any of this - this post would certainly be more elegantly written and mistake free if it had.
