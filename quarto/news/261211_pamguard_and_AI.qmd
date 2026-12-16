@@ -9,7 +9,7 @@ author: Jamie Macaulay
 
 You are probably tired of hearing it "AI is going to change everything". Well, we are too, but it's true, and it's especially true for computer software. We are moving from an age where a small number of people with programming skills developed graphical user interfaces to anyone with access to Claude, Gemini, ChatGPT etc. being able to vibe code a well functioning, good looking program in less than a day.
 
-So, where does that leave PAMGuard? The whole premise of PAMGuard was that it was a way to allow researchers and industry to access sophisticated open source analysis algorithms without the need for using MATLAB/R/Python scripts. It allows real time operation as well as post processing and, crucially provides the visual interfaces that allow users to check and validate detection/classification results. But, constructing and maintaining such a large program is difficult and PAMGuard has always had its quirks and still has a steep learning curve (on that note, 2.03 (release early next year) will be a major update with some great new user features).
+So, where does that leave PAMGuard? The whole premise of PAMGuard was that it was a way to allow researchers and industry to access sophisticated open source analysis algorithms without the need for using MATLAB/R/Python scripts. It allows real time operation as well as post processing and, crucially provides the visual interfaces that allow users to check and validate detection/classification results. But, constructing and maintaining such a large program is difficult and PAMGuard has always had its quirks and still has a steep learning curve (on that note, 2.03 -release early next year- will be a major update with some great new user features).
 
 Let's say I'm the head of a bioacoustics research group and I have a brand new project looking at narwhal clicks. I've got hundreds of terabytes of recordings to analyse. This is something PAMGuard is great at - you can process the data to detect transient sounds, take a look through to annotate some narwhal clicks, design an AI click classifier and then run through the dataset and check performance. But, PAMGuard is designed to do a lot of different things and so the user interface isn't designed specifically for this task; a dedicated user interface for that particular workflow would be more intuitive. In the past, this would have simply been too much work and there was a very restricted pool of people with the skills to do it. Now, this sort of thing can be done in a few days with a \~£20 per month subscription (and I cannot emphasise enough how good these models now are at software development). My imaginary researcher has no need to use PAMGuard, they can just design their own thing which is better looking and easier to use for their research team.
 
@@ -43,7 +43,7 @@ First, PAMGuard's plugin module system is already very flexible - an LLM can eas
 
 In the longer term (probably in 2027) we will likely create an MCP (Model Context Protocol) server, essentially a set of tools that allow Claude, ChatGPT etc. to control PAMGuard directly. So you could ask a model to "run the click detector over this deployment and flag anything that looks like a narwhal" and it would do that for you (although you'd have to provide some sort of classification criteria - or maybe not as these models get better and better).
 
-![PAMGuard already implements AI analysis (here blue whales being detected using a YOLO model). And it's user interface is improving with 2.03 including dark modes, numerous fixes and much easier spectrogram viewing. To stay relevent, this work will need to continue and much of it will be now be done via LLM's with developers guiding code architecture and testing but letting the LLM do most of the plumbing](images/BLUE_WHALE_yolo.png)
+![PAMGuard already implements AI analysis (here blue whales being detected using a YOLO model). And it's user interface is improving with 2.03 including dark modes, numerous fixes and much easier spectrogram viewing. To stay relevant, this work will need to continue and much of it will be now be done via LLM's with developers guiding code architecture and testing but letting the LLM do most of the plumbing](images/BLUE_WHALE_yolo.png)
 
 ### Software sustainability, usability and reliability
 
@@ -59,7 +59,7 @@ LLMs are new, astoundingly powerful and are going to turbo charge software devel
 
 If we get this right, then we end up with way more free time to do good science instead of lots of plumbing around methods. But, if we, as a community stick our heads in the sand, we might end up with a fragmented ecosystem of AI slop, meaningless papers and worse science. Whatever happens, it's certainly an interesting time to be a researcher!
 
-I'm sure there's going to be some disagreement on what I've written - good - let's get the conversation going. Feel free to [drop me an email](https://research-portal.st-andrews.ac.uk/en/persons/jamie-macaulay) if you have thoughts or want to be involved in more formally writing this up in a journal piece.
+I'm sure there's going to be some disagreement on what I've written - good - let's get the conversation going. Feel free to [drop me an email](https://research-portal.st-andrews.ac.uk/en/persons/jamie-macaulay) if you have thoughts.
 
 **References**
 
