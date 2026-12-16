@@ -1,7 +1,7 @@
 ---
 title: "PAMGuard in the AI age"
 description: "Opinion: How does PAMGuard stay relevant in the new era of large language models (LLMs)?"
-date: 2026-12-11
+date: 2026-12-16
 author: Jamie Macaulay
 ---
 
@@ -39,7 +39,7 @@ One of the biggest changes to the way we interact with computers is that we will
 
 There are two ways in which this can work;
 
-First, PAMGuard's plugin module system is already very flexible - an LLM can easily design a bespoke module for any user to do almost anything. And then there are the MATLAB, Python and R libraries that provide a lot of flexibility in downstream data analysis.
+First, PAMGuard's plugin module system is already very flexible - an LLM can easily design a bespoke module for any user to do almost anything. And then there are the [MATLAB](https://github.com/PAMGuard/PAMGuardMatlab), [Python](https://github.com/PAMGuard/pypamguard) and [R](https://github.com/TaikiSan21/PamBinaries) libraries that provide a lot of flexibility in downstream data analysis.
 
 In the longer term (probably in 2027) we will likely create an MCP (Model Context Protocol) server, essentially a set of tools that allow Claude, ChatGPT etc. to control PAMGuard directly. So you could ask a model to "run the click detector over this deployment and flag anything that looks like a narwhal" and it would do that for you (although you'd have to provide some sort of classification criteria - or maybe not as these models get better and better).
 
