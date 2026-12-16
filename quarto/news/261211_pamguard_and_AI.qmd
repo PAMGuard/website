@@ -43,7 +43,7 @@ First, PAMGuard's plugin module system is already very flexible - an LLM can eas
 
 In the longer term (probably in 2027) we will likely create an MCP (Model Context Protocol) server, essentially a set of tools that allow Claude, ChatGPT etc. to control PAMGuard directly. So you could ask a model to "run the click detector over this deployment and flag anything that looks like a narwhal" and it would do that for you (although you'd have to provide some sort of classification criteria - or maybe not as these models get better and better).
 
-![PAMGuard already integrates AI analysis (here blue whales being detected using a YOLO model). And it's user interface is improving with 2.03 including dark modes, numerous fixes and much easier spectrogram viewing. To stay relevent, this work will need to continue and much of it will be now be done via LLM's with developers guiding code architecture and testing but letting the LLM do most of the plumbing](images/BLUE_WHALE_yolo.png)
+![PAMGuard already implements AI analysis (here blue whales being detected using a YOLO model). And it's user interface is improving with 2.03 including dark modes, numerous fixes and much easier spectrogram viewing. To stay relevent, this work will need to continue and much of it will be now be done via LLM's with developers guiding code architecture and testing but letting the LLM do most of the plumbing](images/BLUE_WHALE_yolo.png)
 
 ### Software sustainability, usability and reliability
 
